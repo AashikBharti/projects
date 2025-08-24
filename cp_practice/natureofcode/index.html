@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Walker</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+
+    <script type="text/javascript">
+      class Walker {
+        constructor() {
+          this.x = width / 2;
+          this.y = height / 2;
+        }
+
+        show() {
+          stroke(50);
+          point(this.x, this.y);
+        }
+
+        step() {
+          let x_step = random(-1, 1);
+          let y_step = random(-1, 1);
+          this.x += x_step;
+          this.y += y_step;
+        }
+      }
+
+      let walker;
+      let randomCounts = [];
+      let total = 20;
+      function setup() {
+        createCanvas(640, 240);
+        walker = new Walker();
+        for (let i = 0; i < total; i++) {
+          randomCounts[i] = 0;
+        }
+      }
+
+      function draw() {
+        background(255);
+        let index = int(random(total));
+        randomCounts[index]++;
+        stroke(0);
+        fill(127);
+        let w = width / total;
+        for (let x = 0; x < randomCounts.length; x++) {
+          rect(x * w, height - randomCounts[x], w - 1, randomCounts[x]);
+        }
+      }
+    </script>
+  </head>
+  <body></body>
+</html>
